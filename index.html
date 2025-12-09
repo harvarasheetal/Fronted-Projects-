@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Code Editor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <nav class="toolbar">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>Live Code Editor</span>
+            </div>
+            <div class="controls">
+                <button id="runBtn" class="btn run-btn">
+                    <i class="fas fa-play"></i> Run
+                </button>
+                <button id="saveBtn" class="btn save-btn">
+                    <i class="fas fa-save"></i> Save
+                </button>
+                <select id="layoutToggle" class="layout-select">
+                    <option value="horizontal">Horizontal Split</option>+
+                    <option value="vertical">Vertical Split</option>
+                </select>
+                <button id="settingsBtn" class="btn settings-btn">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </nav>
+
+        <div class="editor-container">
+            <div class="editors">
+                <div class="editor-tab">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="html">
+                            <i class="fab fa-html5"></i> HTML
+                        </button>
+                        <button class="tab-btn" data-tab="css">
+                            <i class="fab fa-css3-alt"></i> CSS
+                        </button>
+                        <button class="tab-btn" data-tab="js">
+                            <i class="fab fa-js"></i> JavaScript
+                        </button>
+                    </div>
+                    <div class="editor-wrapper">
+                        <div id="htmlEditor" class="editor active"></div>
+                        <div id="cssEditor" class="editor"></div>
+                        <div id="jsEditor" class="editor"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-container">
+                <div class="preview-header">
+                    <span>Output</span>
+                    <div class="preview-controls">
+                        <button id="refreshBtn" class="btn refresh-btn">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                        <select id="viewportSize" class="viewport-select">
+                            <option value="100%">100%</option>
+                            <option value="1920">Desktop (1920px)</option>
+                            <option value="1024">Tablet (1024px)</option>
+                            <option value="375">Mobile (375px)</option>
+                        </select>
+                    </div>
+                </div>
+                <iframe id="previewFrame" class="preview-frame"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <h2>Editor Settings</h2>
+            <div class="settings-group">
+                <label>Theme</label>
+                <select id="themeSelect">
+                    <option value="dracula">Dracula</option>
+                    <option value="monokai">Monokai</option>
+                    <option value="github">GitHub</option>
+                </select>
+            </div>
+            <div class="settings-group">
+                <label>Font Size</label>
+                <input type="number" id="fontSize" min="12" max="24" value="14">
+            </div>
+            <div class="settings-group">
+                <label>Tab Size</label>
+                <input type="number" id="tabSize" min="2" max="8" value="4">
+            </div>
+            <div class="settings-group">
+                <label>Auto Save</label>
+                <input type="checkbox" id="autoSave">
+            </div>
+            <div class="modal-buttons">
+                <button id="saveSettings" class="btn save-btn">Save</button>
+                <button id="closeSettings" class="btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/xml/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/css/css.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
